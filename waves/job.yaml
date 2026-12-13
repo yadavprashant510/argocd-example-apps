@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: waves-verify
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  template:
+    spec:
+      containers:
+      - name: job-cont
+        image: alpine:3.20
+        command: ["sleep"]
+        args: ["2"]
+      restartPolicy: Never
+  backoffLimit: 0
+
